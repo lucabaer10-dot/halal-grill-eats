@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halal Grill Eats — New Hyde Park</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c0392b;
+  --red-dark: #7a1f14;
+  --red-light: #e74c3c;
+  --gold: #e8a020;
+  --gold-light: #f5bc4a;
+  --cream: #fdf8f2;
+  --dark: #111;
+  --charcoal: #1c1c1c;
+  --card: #222;
+  --border: #2e2e2e;
+  --muted: #888;
+  --green: #27ae60;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--dark); color: #fff; }
+a { text-decoration: none; color: inherit; }
+
+/* NAV */
+nav {
+  background: #0a0a0a;
+  border-bottom: 3px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 60px;
+  position: sticky; top: 0; z-index: 200;
+}
+.logo { font-family: 'Oswald', sans-serif; font-size: 22px; letter-spacing: 1px; }
+.logo span { color: var(--red); }
+.logo small { font-size: 11px; color: var(--muted); display: block; letter-spacing: 0.1em; margin-top: -2px; }
+.nav-right { display: flex; align-items: center; gap: 1.5rem; }
+.nav-link { font-size: 13px; font-weight: 600; color: #aaa; transition: color 0.2s; cursor: pointer; }
+.nav-link:hover { color: #fff; }
+.order-now-btn {
+  background: var(--red); color: #fff; border: none;
+  padding: 9px 20px; border-radius: 6px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: background 0.2s; white-space: nowrap;
+}
+.order-now-btn:hover { background: var(--red-light); }
+
+/* HERO */
+.hero {
+  background: #0a0a0a;
+  min-height: 480px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 4rem 2rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: 'حلال';
+  position: absolute;
+  font-size: 300px;
+  color: rgba(192,57,43,0.04);
+  font-family: serif;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(192,57,43,0.12);
+  border: 1px solid rgba(192,57,43,0.35);
+  color: #f5a090;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 74px; font-weight: 700;
+  line-height: 1; letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero-loc {
+  font-size: 13px; color: var(--muted);
+  letter-spacing: 0.08em; margin-bottom: 1.5rem;
+}
+.hero-stars {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-bottom: 2rem; font-size: 14px;
+}
+.stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; }
+.star-count { color: #ccc; font-weight: 600; }
+.star-reviews { color: var(--muted); font-size: 12px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-main {
+  background: var(--red); color: #fff; border: none;
+  padding: 14px 32px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-main:hover { background: var(--red-light); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: #ccc;
+  border: 1.5px solid #444;
+  padding: 14px 28px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 15px;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: #777; color: #fff; }
+
+/* INFO STRIP */
+.info-strip {
+  background: var(--red-dark);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; justify-content: center; flex-wrap: wrap;
+}
+.info-item {
+  padding: 14px 36px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: #ffd4ce;
+}
+.info-item:last-child { border-right: none; }
+.info-icon { font-size: 15px; }
+
+/* BUILD SECTION */
+#build {
+  background: var(--charcoal);
+  padding-bottom: 5rem;
+}
+.section-head {
+  text-align: center; padding: 3.5rem 1rem 2rem;
+}
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 44px; font-weight: 700; letter-spacing: 2px;
+}
+.section-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+.builder-wrap { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Progress steps */
+.progress { display: flex; align-items: center; margin-bottom: 2.5rem; overflow-x: auto; padding-bottom: 4px; }
+.prog-step {
+  display: flex; align-items: center; gap: 7px;
+  white-space: nowrap; opacity: 0.35; transition: opacity 0.2s; cursor: default;
+}
+.prog-step.active { opacity: 1; }
+.prog-step.done { opacity: 0.65; }
+.prog-circle {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid #444;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; font-family: 'Oswald', sans-serif;
+  flex-shrink: 0;
+}
+.prog-step.active .prog-circle { background: var(--red); border-color: var(--red); color: #fff; }
+.prog-step.done .prog-circle { background: var(--red-dark); border-color: var(--red); color: var(--gold-light); }
+.prog-label { font-size: 13px; font-weight: 700; }
+.prog-line { flex: 1; height: 1px; background: #333; margin: 0 8px; min-width: 20px; }
+
+/* Panels */
+.panel { display: none; animation: slideIn 0.22s ease; }
+.panel.show { display: block; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-title { font-family: 'Oswald', sans-serif; font-size: 28px; letter-spacing: 1px; margin-bottom: 4px; }
+.panel-hint { font-size: 13px; color: var(--muted); margin-bottom: 1.2rem; }
+.multi-label {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.25);
+  padding: 3px 10px; border-radius: 4px; margin-bottom: 1rem;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+
+.tile {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  cursor: pointer; transition: all 0.16s; position: relative;
+}
+.tile:hover { border-color: var(--red); background: #2a2020; transform: translateY(-2px); }
+.tile.on { border-color: var(--red); background: rgba(192,57,43,0.1); }
+.tile.on::after {
+  content: '✓';
+  position: absolute; top: 10px; right: 12px;
+  color: var(--gold); font-size: 13px; font-weight: 800;
+}
+.tile-icon { font-size: 26px; margin-bottom: 7px; display: block; }
+.tile-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+.tile-desc { font-size: 12px; color: #777; line-height: 1.45; }
+.tile-price {
+  margin-top: 8px; font-size: 12px; font-weight: 700;
+  font-family: 'Oswald', sans-serif; color: var(--gold); letter-spacing: 0.05em;
+}
+.tile-badge {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 3px; margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.badge-hot { background: rgba(192,57,43,0.2); color: #f08070; border: 1px solid rgba(192,57,43,0.3); }
+.badge-fav { background: rgba(232,160,32,0.15); color: var(--gold); border: 1px solid rgba(232,160,32,0.3); }
+.badge-veg { background: rgba(39,174,96,0.15); color: #6dda92; border: 1px solid rgba(39,174,96,0.3); }
+
+/* Panel footer */
+.panel-footer { display: flex; gap: 10px; margin-top: 0.5rem; align-items: center; }
+.btn-next {
+  background: var(--red); color: #fff; border: none;
+  padding: 11px 26px; border-radius: 7px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-next:hover { background: var(--red-light); }
+.btn-next:disabled { background: #3a3a3a; color: #666; cursor: not-allowed; }
+.btn-back {
+  background: transparent; color: #777; border: 1px solid #3a3a3a;
+  padding: 11px 18px; border-radius: 7px;
+  font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 14px;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-back:hover { color: #ccc; border-color: #666; }
+
+/* ORDER REVIEW */
+.review-card {
+  background: #1a1a1a; border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; margin-bottom: 1.5rem;
+}
+.review-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 14px;
+}
+.review-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 9px 0; border-bottom: 1px solid #222; gap: 12px;
+}
+.review-row:last-child { border-bottom: none; }
+.rkey { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.rval { font-weight: 700; font-size: 14px; text-align: right; }
+.review-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 14px; padding-top: 14px; border-top: 2px solid #333;
+  font-size: 20px; font-weight: 800;
+}
+.total-price { color: var(--gold); font-family: 'Oswald', sans-serif; font-size: 24px; letter-spacing: 1px; }
+
+/* CONFIRMATION */
+.confirm-screen {
+  display: none; text-align: center; padding: 2rem 1rem 3rem;
+  animation: slideIn 0.35s ease;
+}
+.confirm-screen.show { display: block; }
+.confirm-check { font-size: 56px; margin-bottom: 1rem; }
+.confirm-h { font-family: 'Oswald', sans-serif; font-size: 44px; color: var(--gold); letter-spacing: 3px; margin-bottom: 6px; }
+.confirm-p { color: #aaa; font-size: 15px; margin-bottom: 2rem; }
+.ticket {
+  max-width: 340px; margin: 0 auto 1.5rem;
+  background: var(--card); border: 1px dashed #444;
+  border-radius: 10px; padding: 18px; text-align: left;
+}
+.t-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid #2a2a2a; }
+.t-row:last-child { border-bottom: none; }
+.t-key { color: #777; font-size: 12px; }
+.t-val { font-weight: 700; max-width: 60%; text-align: right; }
+.restart-btn {
+  background: var(--red); color: #fff; border: none;
+  padding: 13px 30px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px;
+  cursor: pointer; transition: background 0.2s;
+}
+.restart-btn:hover { background: var(--red-light); }
+
+/* FULL MENU */
+#menu { background: var(--dark); padding-bottom: 4rem; }
+.tab-bar {
+  display: flex; overflow-x: auto; gap: 0;
+  border-bottom: 1px solid #222;
+  max-width: 960px; margin: 0 auto; padding: 0 1.5rem;
+}
+.tab-btn {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  padding: 13px 22px; font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700; color: #666;
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+}
+.tab-btn:hover { color: #ccc; }
+.tab-btn.on { color: var(--gold); border-bottom-color: var(--gold); }
+
+.menu-grid {
+  display: none; max-width: 960px; margin: 1.5rem auto;
+  padding: 0 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px;
+}
+.menu-grid.on { display: grid; }
+
+.m-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; transition: border-color 0.2s;
+}
+.m-card:hover { border-color: #444; }
+.m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.m-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.m-tag {
+  font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+  padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+}
+.tag-r { background: rgba(192,57,43,0.2); color: #f5a090; border: 1px solid rgba(192,57,43,0.3); }
+.tag-g { background: rgba(39,174,96,0.15); color: #7de09a; border: 1px solid rgba(39,174,96,0.3); }
+.tag-y { background: rgba(232,160,32,0.15); color: var(--gold-light); border: 1px solid rgba(232,160,32,0.3); }
+.m-desc { font-size: 12px; color: #777; line-height: 1.5; margin-bottom: 12px; }
+.m-rating { font-size: 11px; color: var(--gold); margin-bottom: 10px; }
+.m-foot { display: flex; justify-content: space-between; align-items: center; }
+.m-price { font-family: 'Oswald', sans-serif; font-size: 16px; color: var(--gold); letter-spacing: 0.05em; }
+.m-add {
+  background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.3);
+  color: #f5a090; padding: 6px 14px; border-radius: 5px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: all 0.2s;
+}
+.m-add:hover { background: var(--red); color: #fff; }
+
+/* SAUCES */
+#sauces { background: #0d0d0d; padding: 3rem 1.5rem; }
+.sauces-row {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  max-width: 800px; margin: 0 auto; justify-content: center;
+}
+.s-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 22px; text-align: center;
+  min-width: 130px; flex: 1; max-width: 160px;
+}
+.s-dot { width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 10px; }
+.s-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.s-level { font-size: 11px; color: var(--muted); font-family: 'Oswald', sans-serif; letter-spacing: 0.08em; }
+
+/* REVIEWS */
+#reviews { background: var(--charcoal); padding: 3rem 1.5rem; }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px; max-width: 900px; margin: 0 auto;
+}
+.rev-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+}
+.rev-stars { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
+.rev-text { font-size: 13px; color: #ccc; line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+.rev-author { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+/* FOOTER */
+footer {
+  background: #090909; border-top: 3px solid var(--red);
+  padding: 2.5rem 2rem; text-align: center;
+}
+.foot-logo { font-family: 'Oswald', sans-serif; font-size: 28px; letter-spacing: 2px; margin-bottom: 4px; }
+.foot-logo span { color: var(--red); }
+.foot-info { color: #777; font-size: 13px; line-height: 2.2; }
+.foot-links { display: flex; gap: 1.5rem; justify-content: center; margin: 1.2rem 0; flex-wrap: wrap; }
+.foot-link {
+  font-size: 12px; font-weight: 700; color: #555;
+  border: 1px solid #2a2a2a; padding: 6px 14px; border-radius: 5px;
+  cursor: pointer; transition: all 0.2s;
+}
+.foot-link:hover { color: #ccc; border-color: #555; }
+.foot-tiny { font-size: 11px; color: #3a3a3a; margin-top: 1rem; letter-spacing: 0.06em; }
+
+/* BAG BUTTON in nav */
+.bag-btn {
+  position: relative; background: var(--red); color: #fff; border: none;
+  padding: 9px 18px; border-radius: 6px; font-family: 'Nunito', sans-serif;
+  font-weight: 700; font-size: 13px; cursor: pointer; transition: background 0.2s;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.bag-btn:hover { background: var(--red-light); }
+.bag-count {
+  background: var(--gold); color: #000; border-radius: 50%;
+  width: 18px; height: 18px; font-size: 10px; font-weight: 800;
+  display: none; align-items: center; justify-content: center; line-height: 1;
+}
+.bag-count.show { display: flex; }
+
+/* ITEM BUILDER MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+  z-index: 500; align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--charcoal); border: 1px solid #444; border-radius: 16px;
+  max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto;
+  animation: slideIn 0.2s ease;
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 20px 0; margin-bottom: 4px;
+}
+.modal-title { font-family: 'Oswald', sans-serif; font-size: 24px; letter-spacing: 1px; }
+.modal-close {
+  background: #333; border: none; color: #aaa; width: 32px; height: 32px;
+  border-radius: 50%; font-size: 18px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0;
+}
+.modal-close:hover { background: #555; color: #fff; }
+.modal-price-tag {
+  font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--gold);
+  padding: 0 20px 14px; border-bottom: 1px solid #333;
+}
+.modal-body { padding: 16px 20px; }
+.modal-section { margin-bottom: 1.2rem; }
+.modal-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.modal-label .req { color: var(--red); }
+.modal-label .opt { color: var(--green); font-size: 10px; }
+.opt-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1e1e1e; border: 1px solid #333; border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 6px; cursor: pointer; transition: border-color 0.15s;
+}
+.opt-row:hover { border-color: #555; }
+.opt-row.on { border-color: var(--red); background: rgba(192,57,43,0.08); }
+.opt-row-left { display: flex; align-items: center; gap: 10px; }
+.opt-check {
+  width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #555;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 11px; transition: all 0.15s;
+}
+.opt-row.on .opt-check { background: var(--red); border-color: var(--red); color: #fff; }
+.radio-row .opt-check { border-radius: 50%; }
+.opt-name { font-size: 14px; font-weight: 600; }
+.opt-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.opt-price { font-size: 12px; font-weight: 700; color: var(--gold); font-family: 'Oswald', sans-serif; }
+
+/* Qty stepper */
+.qty-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 12px 16px;
+  margin-bottom: 1.2rem;
+}
+.qty-label { font-size: 14px; font-weight: 700; }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.step-btn {
+  background: #2e2e2e; border: none; color: #fff;
+  width: 32px; height: 32px; border-radius: 50%; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s; line-height: 1;
+}
+.step-btn:hover { background: var(--red); }
+.qty-num { font-family: 'Oswald', sans-serif; font-size: 20px; min-width: 24px; text-align: center; }
+
+.modal-footer { padding: 0 20px 20px; }
+.add-to-bag-btn {
+  width: 100%; background: var(--red); color: #fff; border: none;
+  padding: 14px; border-radius: 10px; font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 16px; cursor: pointer; transition: background 0.2s;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.add-to-bag-btn:hover { background: var(--red-light); }
+
+/* BAG DRAWER */
+.bag-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: 360px; max-width: 100vw;
+  background: var(--charcoal); border-left: 1px solid #333; z-index: 600;
+  transform: translateX(100%); transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column;
+}
+.bag-drawer.open { transform: translateX(0); }
+.drawer-header {
+  padding: 18px 20px; border-bottom: 1px solid #333;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.drawer-title { font-family: 'Oswald', sans-serif; font-size: 22px; letter-spacing: 1px; }
+.drawer-close {
+  background: #333; border: none; color: #aaa;
+  width: 32px; height: 32px; border-radius: 50%;
+  font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.drawer-close:hover { background: #555; color: #fff; }
+.drawer-items { flex: 1; overflow-y: auto; padding: 12px 20px; }
+.drawer-empty {
+  text-align: center; padding: 3rem 1rem; color: var(--muted);
+}
+.drawer-empty-icon { font-size: 48px; margin-bottom: 12px; }
+.bag-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.bag-item-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.bag-item-name { font-weight: 700; font-size: 14px; }
+.bag-item-remove {
+  background: none; border: none; color: #555; font-size: 16px;
+  cursor: pointer; padding: 0 0 0 8px; transition: color 0.15s; line-height: 1;
+}
+.bag-item-remove:hover { color: var(--red); }
+.bag-item-details { font-size: 11px; color: #777; line-height: 1.7; }
+.bag-item-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.bag-item-qty { display: flex; align-items: center; gap: 10px; }
+.bag-qty-btn {
+  background: #2e2e2e; border: none; color: #fff; width: 26px; height: 26px;
+  border-radius: 50%; font-size: 14px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: background 0.15s;
+}
+.bag-qty-btn:hover { background: var(--red); }
+.bag-item-price { font-family: 'Oswald', sans-serif; font-size: 15px; color: var(--gold); }
+
+.drawer-footer { border-top: 1px solid #333; padding: 16px 20px; }
+.drawer-subtotal {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--muted); margin-bottom: 6px;
+}
+.drawer-total {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 18px; font-weight: 800; margin-bottom: 14px;
+}
+.drawer-total-price { font-family: 'Oswald', sans-serif; font-size: 22px; color: var(--gold); }
+.checkout-btn {
+  width: 100%; background: var(--green); color: #fff; border: none;
+  padding: 14px; border-radius: 10px; font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 15px; cursor: pointer; transition: background 0.2s;
+}
+.checkout-btn:hover { background: #2ecc71; }
+.checkout-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+/* toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--green); color: #fff; padding: 10px 22px; border-radius: 24px;
+  font-weight: 700; font-size: 14px; z-index: 700; transition: transform 0.3s ease;
+  white-space: nowrap; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 52px; }
+  nav { padding: 0 1rem; }
+  .nav-right .nav-link { display: none; }
+  .info-item { padding: 10px 18px; font-size: 12px; }
+  .bag-drawer { width: 100vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    HALAL <span>GRILL</span> EATS
+    <small>1441 JERICHO TPKE · NEW HYDE PARK</small>
+  </div>
+  <div class="nav-right">
+    <span class="nav-link" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu</span>
+    <span class="nav-link" onclick="document.getElementById('build').scrollIntoView({behavior:'smooth'})">Build Your Meal</span>
+    <span class="nav-link" onclick="document.getElementById('sauces').scrollIntoView({behavior:'smooth'})">Sauces</span>
+    <button class="bag-btn" onclick="openDrawer()">
+      🛍 Bag <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ITEM BUILDER MODAL -->
+<div class="modal-overlay" id="itemModal" onclick="closeModalOutside(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Build Your Item</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-price-tag" id="modalBasePrice"></div>
+    <div class="modal-body">
+
+      <!-- Protein (radio) -->
+      <div class="modal-section" id="modalProteinSection">
+        <div class="modal-label">Protein <span class="req">* Required</span></div>
+        <div id="modalProteins"></div>
+      </div>
+
+      <!-- Toppings (multi) -->
+      <div class="modal-section">
+        <div class="modal-label">Toppings <span class="opt">Optional</span></div>
+        <div id="modalToppings">
+          <div class="opt-row" onclick="toggleOpt(this,'Lettuce',0)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Lettuce</div></div></div><div class="opt-price">Free</div></div>
+          <div class="opt-row" onclick="toggleOpt(this,'Tomato',0)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Tomato</div></div></div><div class="opt-price">Free</div></div>
+          <div class="opt-row" onclick="toggleOpt(this,'Onion',0)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Onion</div></div></div><div class="opt-price">Free</div></div>
+          <div class="opt-row" onclick="toggleOpt(this,'Cucumber',0)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Cucumber</div></div></div><div class="opt-price">Free</div></div>
+          <div class="opt-row" onclick="toggleOpt(this,'Cheese',0.75)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Cheese</div></div></div><div class="opt-price">+$0.75</div></div>
+          <div class="opt-row" onclick="toggleOpt(this,'Seasoned Fries',0)"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Seasoned Fries (side)</div></div></div><div class="opt-price">Free</div></div>
+        </div>
+      </div>
+
+      <!-- Sauces (multi, first one free, extras charged) -->
+      <div class="modal-section">
+        <div class="modal-label">Sauces <span class="opt">First sauce free · Extra $0.50 each</span></div>
+        <div id="modalSauces">
+          <div class="opt-row" onclick="toggleSauce(this,'White Sauce')"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">White Sauce</div><div class="opt-sub">Creamy, garlicky — the classic</div></div></div><div class="opt-price" id="sp-white">Free</div></div>
+          <div class="opt-row" onclick="toggleSauce(this,'Hot Sauce')"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Hot Sauce 🔥</div><div class="opt-sub">Signature fiery kick</div></div></div><div class="opt-price" id="sp-hot">Free</div></div>
+          <div class="opt-row" onclick="toggleSauce(this,'BBQ Sauce')"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">BBQ Sauce</div><div class="opt-sub">Smoky and sweet</div></div></div><div class="opt-price" id="sp-bbq">Free</div></div>
+          <div class="opt-row" onclick="toggleSauce(this,'Honey Lemon')"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Honey Lemon 🍋</div><div class="opt-sub">Sweet citrus glaze</div></div></div><div class="opt-price" id="sp-honey">Free</div></div>
+          <div class="opt-row" onclick="toggleSauce(this,'Tahini')"><div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">Tahini</div><div class="opt-sub">Rich sesame, nutty</div></div></div><div class="opt-price" id="sp-tahini">Free</div></div>
+
+          <!-- Extra Sauce row -->
+          <div style="background:rgba(232,160,32,0.06); border:1px solid rgba(232,160,32,0.2); border-radius:8px; padding:10px 14px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:13px; color:#ccc;">🥫 Extra Sauce Cup <span style="font-size:11px; color:var(--muted);">— side cup of any sauce</span></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="step-btn" style="width:26px;height:26px;font-size:14px;" onclick="changeExtraSauce(-1)">−</button>
+              <span id="extraSauceQty" style="font-family:'Oswald',sans-serif;font-size:16px;min-width:16px;text-align:center;">0</span>
+              <button class="step-btn" style="width:26px;height:26px;font-size:14px;" onclick="changeExtraSauce(1)">+</button>
+              <span style="font-family:'Oswald',sans-serif;font-size:12px;color:var(--gold);">$0.75 ea</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special instructions -->
+      <div class="modal-section">
+        <div class="modal-label">Special Instructions <span class="opt">Optional</span></div>
+        <textarea id="modalNotes" placeholder="Extra sauce on the side, no onions, etc..." rows="2"
+          style="width:100%; background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:10px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:13px; outline:none; resize:none;"></textarea>
+      </div>
+
+      <!-- Quantity -->
+      <div class="qty-row">
+        <div class="qty-label">Quantity</div>
+        <div class="stepper">
+          <button class="step-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="modalQty">1</span>
+          <button class="step-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="add-to-bag-btn" id="addToBagBtn" onclick="addToBag()">
+        <span>Add to Bag</span>
+        <span id="modalAddPrice">$0.00</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- BAG DRAWER -->
+<div class="bag-drawer" id="bagDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title">🛍 Your Bag</div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="drawer-empty">
+      <div class="drawer-empty-icon">🛍</div>
+      <div style="font-weight:700; margin-bottom:6px;">Your bag is empty</div>
+      <div style="font-size:13px; color:#666;">Add items from the menu below</div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <div class="drawer-subtotal"><span>Items</span><span id="drawerItemCount">0</span></div>
+    <div class="drawer-total"><span>Total</span><span class="drawer-total-price" id="drawerTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="goCheckout()" disabled>Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal" onclick="closeCheckoutOutside(event)">
+  <div class="modal-box" id="checkoutBox" style="max-width:560px;">
+
+    <!-- Step: Delivery -->
+    <div id="co-step-delivery">
+      <div class="modal-header">
+        <div class="modal-title">How are you getting it?</div>
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+      </div>
+      <div class="modal-price-tag" id="coSubtotalLabel">Subtotal: $0.00</div>
+      <div class="modal-body">
+
+        <!-- Delivery type tiles -->
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:1.5rem;">
+          <div id="co-pickup" onclick="selectDelivery('pickup',0)" style="background:#1e1e1e; border:1.5px solid var(--red); border-radius:10px; padding:14px 10px; text-align:center; cursor:pointer; transition:all 0.2s;">
+            <div style="font-size:26px; margin-bottom:6px;">🏃</div>
+            <div style="font-size:12px; font-weight:700;">Pickup</div>
+            <div style="font-size:10px; color:var(--green); margin-top:3px; font-weight:700;">FREE</div>
+          </div>
+          <div id="co-delivery" onclick="selectDelivery('delivery',3.99)" style="background:#1a1a1a; border:1.5px solid #333; border-radius:10px; padding:14px 10px; text-align:center; cursor:pointer; transition:all 0.2s;">
+            <div style="font-size:26px; margin-bottom:6px;">🛵</div>
+            <div style="font-size:12px; font-weight:700;">Delivery</div>
+            <div style="font-size:10px; color:var(--muted); margin-top:3px;">+$3.99</div>
+          </div>
+          <div id="co-dinein" onclick="selectDelivery('dinein',0)" style="background:#1a1a1a; border:1.5px solid #333; border-radius:10px; padding:14px 10px; text-align:center; cursor:pointer; transition:all 0.2s;">
+            <div style="font-size:26px; margin-bottom:6px;">🪑</div>
+            <div style="font-size:12px; font-weight:700;">Dine-In</div>
+            <div style="font-size:10px; color:var(--green); margin-top:3px; font-weight:700;">FREE</div>
+          </div>
+        </div>
+
+        <!-- Delivery address (shown only for delivery) -->
+        <div id="coAddrBlock" style="display:none; margin-bottom:1.2rem;">
+          <div style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Delivery Address</div>
+          <input id="coStreet" type="text" placeholder="Street address" style="width:100%; background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="coCity" type="text" placeholder="City" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+            <input id="coZip" type="text" placeholder="ZIP" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+          </div>
+        </div>
+
+        <!-- Contact info -->
+        <div style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Your Info</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <input id="coName" type="text" placeholder="Your name" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+          <input id="coPhone" type="tel" placeholder="Phone number" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+        </div>
+        <input id="coEmail" type="email" placeholder="Email (for receipt)" style="width:100%; background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none; margin-bottom:1.5rem;">
+
+        <!-- Order notification placeholder -->
+        <div style="background:rgba(232,160,32,0.07); border:1px solid rgba(232,160,32,0.2); border-radius:8px; padding:12px 14px; margin-bottom:1rem;">
+          <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:3px;">📋 Order Notifications</div>
+          <div style="font-size:12px; color:#aaa; line-height:1.6;">Orders sent directly to Halal Grill Eats.<br><span style="color:#555; font-style:italic;">📌 Restaurant contact pending — update once confirmed.</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="add-to-bag-btn" onclick="goToPayment()">Next: Payment → <span id="coTotalBtn">$0.00</span></button>
+      </div>
+    </div>
+
+    <!-- Step: Payment -->
+    <div id="co-step-payment" style="display:none;">
+      <div class="modal-header">
+        <div class="modal-title">Payment</div>
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+      </div>
+      <div class="modal-price-tag" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Order Total</span>
+        <span id="coPayTotal" style="color:var(--gold); font-family:'Oswald',sans-serif; font-size:20px;">$0.00</span>
+      </div>
+      <div class="modal-body">
+
+        <!-- Payment method grid -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:1.4rem;">
+          <div id="cop-card" onclick="coSelectPay('card')" style="background:#1e1e1e; border:1.5px solid var(--red); border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">💳</div><div style="font-size:11px; font-weight:700;">Card</div></div>
+          <div id="cop-paypal" onclick="coSelectPay('paypal')" style="background:#1a1a1a; border:1.5px solid #333; border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">🅿️</div><div style="font-size:11px; font-weight:700; color:#009cde;">PayPal</div></div>
+          <div id="cop-venmo" onclick="coSelectPay('venmo')" style="background:#1a1a1a; border:1.5px solid #333; border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">💙</div><div style="font-size:11px; font-weight:700; color:#3d95ce;">Venmo</div></div>
+          <div id="cop-apple" onclick="coSelectPay('apple')" style="background:#1a1a1a; border:1.5px solid #333; border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">🍎</div><div style="font-size:11px; font-weight:700;">Apple Pay</div></div>
+          <div id="cop-google" onclick="coSelectPay('google')" style="background:#1a1a1a; border:1.5px solid #333; border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">🔵</div><div style="font-size:11px; font-weight:700; color:#4285f4;">GPay</div></div>
+          <div id="cop-cash" onclick="coSelectPay('cash')" style="background:#1a1a1a; border:1.5px solid #333; border-radius:9px; padding:12px 6px; text-align:center; cursor:pointer; transition:all 0.2s;"><div style="font-size:20px; margin-bottom:4px;">💵</div><div style="font-size:11px; font-weight:700;">Cash</div></div>
+        </div>
+
+        <!-- Card form -->
+        <div id="copf-card">
+          <div style="background:rgba(192,57,43,0.08); border:1px dashed rgba(192,57,43,0.3); border-radius:7px; padding:9px 12px; margin-bottom:10px; font-size:11px; color:#f5a090;">🔌 Connect Stripe/Square once confirmed with restaurant.</div>
+          <input type="text" placeholder="Cardholder name" style="width:100%; background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none; margin-bottom:8px;">
+          <input type="text" id="coCardNum" placeholder="Card number" maxlength="19" oninput="fmtCard(this)" style="width:100%; background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none; margin-bottom:8px; letter-spacing:0.1em;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+            <input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExpiry(this)" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+            <input type="text" placeholder="CVV" maxlength="4" style="background:#1a1a1a; border:1.5px solid #333; border-radius:8px; padding:11px 14px; color:#fff; font-family:'Nunito',sans-serif; font-size:14px; outline:none;">
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem;"><span>🔒</span><span style="font-size:11px; color:#555;">256-bit SSL · We never store card details</span></div>
+        </div>
+
+        <!-- PayPal -->
+        <div id="copf-paypal" style="display:none; text-align:center; padding:1rem 0;">
+          <div style="font-size:40px; margin-bottom:8px;">🅿️</div>
+          <div style="font-weight:700; color:#009cde; margin-bottom:6px;">Pay with PayPal</div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Opens the app or App Store if not installed.</div>
+          <button onclick="openApp('paypal')" style="background:#009cde; color:#fff; border:none; padding:12px 28px; border-radius:8px; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; cursor:pointer; width:100%;">Open PayPal — $<span class="co-live-total">0.00</span></button>
+          <div style="font-size:11px; color:#444; margin-top:8px;">Send to: <span style="color:#666; font-style:italic;">📌 [PayPal handle — pending]</span></div>
+        </div>
+
+        <!-- Venmo -->
+        <div id="copf-venmo" style="display:none; text-align:center; padding:1rem 0;">
+          <div style="font-size:40px; margin-bottom:8px;">💙</div>
+          <div style="font-weight:700; color:#3d95ce; margin-bottom:6px;">Pay with Venmo</div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Opens the app or App Store if not installed.</div>
+          <button onclick="openApp('venmo')" style="background:#3d95ce; color:#fff; border:none; padding:12px 28px; border-radius:8px; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; cursor:pointer; width:100%;">Open Venmo — $<span class="co-live-total">0.00</span></button>
+          <div style="font-size:11px; color:#444; margin-top:8px;">Send to: <span style="color:#666; font-style:italic;">📌 [@handle — pending]</span></div>
+        </div>
+
+        <!-- Apple Pay -->
+        <div id="copf-apple" style="display:none; text-align:center; padding:1rem 0;">
+          <div style="font-size:40px; margin-bottom:8px;">🍎</div>
+          <div style="font-weight:700; margin-bottom:6px;">Apple Pay</div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Pay instantly with Face ID or Touch ID.</div>
+          <div onclick="openApp('apple')" style="background:#fff; color:#000; border-radius:8px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; max-width:240px; margin:0 auto;">🍎 Pay $<span class="co-live-total">0.00</span></div>
+          <div style="font-size:11px; color:#555; margin-top:8px;">Requires Safari on iPhone with Apple Pay set up</div>
+        </div>
+
+        <!-- Google Pay -->
+        <div id="copf-google" style="display:none; text-align:center; padding:1rem 0;">
+          <div style="font-size:40px; margin-bottom:8px;">🔵</div>
+          <div style="font-weight:700; color:#4285f4; margin-bottom:6px;">Google Pay</div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Opens app or Play Store if not installed.</div>
+          <button onclick="openApp('google')" style="background:#4285f4; color:#fff; border:none; padding:12px 28px; border-radius:8px; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; cursor:pointer; width:100%;">Open Google Pay — $<span class="co-live-total">0.00</span></button>
+        </div>
+
+        <!-- Cash -->
+        <div id="copf-cash" style="display:none; text-align:center; padding:1rem 0;">
+          <div style="font-size:40px; margin-bottom:8px;">💵</div>
+          <div style="font-weight:700; margin-bottom:6px;">Pay at the Counter</div>
+          <div style="font-size:13px; color:var(--muted); line-height:1.6;">Bring cash when you pick up.<br>Order held for 30 minutes.</div>
+        </div>
+
+      </div>
+      <div class="modal-footer" style="display:flex; gap:10px;">
+        <button class="btn-back" onclick="backToDelivery()">← Back</button>
+        <button class="add-to-bag-btn" style="flex:1;" onclick="placeOrder()">✓ Place Order — $<span id="coPlaceTotal">0.00</span></button>
+      </div>
+    </div>
+
+    <!-- Step: Confirmation -->
+    <div id="co-step-confirm" style="display:none; text-align:center; padding:2rem 1.5rem;">
+      <div style="font-size:56px; margin-bottom:1rem;">✅</div>
+      <div style="font-family:'Oswald',sans-serif; font-size:40px; color:var(--gold); letter-spacing:3px; margin-bottom:6px;">ORDER IN!</div>
+      <div style="color:#aaa; font-size:14px; margin-bottom:1.5rem;">Your meal is being grilled fresh!</div>
+      <div id="coTicket" style="background:var(--card); border:1px dashed #444; border-radius:10px; padding:18px; text-align:left; margin-bottom:1.5rem;"></div>
+      <button class="add-to-bag-btn" onclick="closeCheckout(); bag.length=0; renderBag();" style="justify-content:center;">Start New Order</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">Added to bag!</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🕌 100% Halal Certified · New Hyde Park, NY</div>
+  <h1>FRESH GRILLED.<br><em>YOUR WAY.</em></h1>
+  <div class="hero-loc">📍 1441 Jericho Turnpike · Open 9 AM – 12 AM Daily</div>
+  <div class="hero-stars">
+    <span class="stars">★★★★★</span>
+    <span class="star-count">4.7</span>
+    <span class="star-reviews">· 6,000+ ratings on Uber Eats</span>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-main" onclick="document.getElementById('build').scrollIntoView({behavior:'smooth'})">Build Your Meal</button>
+    <button class="btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Full Menu</button>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item"><span class="info-icon">⏰</span> Open 9 AM – 12 AM</div>
+  <div class="info-item"><span class="info-icon">🛵</span> DoorDash & Uber Eats</div>
+  <div class="info-item"><span class="info-icon">🥡</span> Dine-In & Takeout</div>
+  <div class="info-item"><span class="info-icon">🅿️</span> Parking Available</div>
+</div>
+
+<!-- BUILD / ORDER SECTION -->
+<section id="build">
+  <div class="section-head">
+    <div class="section-eyebrow">Tap any item to customize</div>
+    <div class="section-title">BUILD YOUR ORDER</div>
+    <div class="section-sub">Mix & match — add as many items as you want to your bag</div>
+  </div>
+
+  <div style="max-width:960px; margin:0 auto; padding:0 1.5rem 4rem;">
+
+    <!-- Platters -->
+    <div style="font-family:'Oswald',sans-serif; font-size:18px; letter-spacing:1px; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #2a2a2a;">PLATTERS</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:2rem;">
+      <div class="m-card" onclick="openModal('Chicken Platter',14.99,'platter')">
+        <div class="m-top"><div class="m-name">Chicken Platter</div><span class="m-tag tag-y">#1 LIKED</span></div>
+        <div class="m-desc">Marinated grilled chicken over basmati rice with fresh salad</div>
+        <div class="m-foot"><div class="m-price">$14.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Chicken & Lamb Mix Platter',13.99,'platter')">
+        <div class="m-top"><div class="m-name">Chicken & Lamb Mix</div><span class="m-tag tag-y">#2 LIKED</span></div>
+        <div class="m-desc">Juicy chicken + kofta lamb over rice with salad</div>
+        <div class="m-foot"><div class="m-price">$13.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Lamb Platter',14.99,'platter')">
+        <div class="m-top"><div class="m-name">Lamb Platter</div><span class="m-tag tag-y">94% LIKED</span></div>
+        <div class="m-desc">Fire-grilled kofta lamb over basmati with fresh salad</div>
+        <div class="m-foot"><div class="m-price">$14.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Jerk Chicken Platter',14.99,'platter')">
+        <div class="m-top"><div class="m-name">Jerk Chicken Platter</div><span class="m-tag tag-r">SPICY</span></div>
+        <div class="m-desc">Caribbean jerk-spiced chicken over basmati rice</div>
+        <div class="m-foot"><div class="m-price">$14.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Falafel Platter',12.99,'platter-veg')">
+        <div class="m-top"><div class="m-name">Falafel Platter</div><span class="m-tag tag-g">VEG</span></div>
+        <div class="m-desc">Crispy herb falafel over rice with salad & tahini</div>
+        <div class="m-foot"><div class="m-price">$12.99</div><button class="m-add">+ Add</button></div>
+      </div>
+    </div>
+
+    <!-- Gyros -->
+    <div style="font-family:'Oswald',sans-serif; font-size:18px; letter-spacing:1px; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #2a2a2a;">GYROS & WRAPS</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:2rem;">
+      <div class="m-card" onclick="openModal('Chicken Gyro',13.99,'gyro')">
+        <div class="m-top"><div class="m-name">Chicken Gyro</div><span class="m-tag tag-y">#3 LIKED</span></div>
+        <div class="m-rating">★★★★★ 90% liked · 537 reviews · BOGO available</div>
+        <div class="m-desc">Grilled chicken in 8" pita with toppings & sauce</div>
+        <div class="m-foot"><div class="m-price">$13.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Lamb Gyro',13.99,'gyro')">
+        <div class="m-top"><div class="m-name">Lamb Gyro</div><span class="m-tag tag-y">90% LIKED</span></div>
+        <div class="m-rating">★★★★★ 90% liked · 476 reviews · BOGO available</div>
+        <div class="m-desc">Kofta lamb in pita with toppings & sauce of your choice</div>
+        <div class="m-foot"><div class="m-price">$13.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Crispy Chicken Wrap',11.99,'wrap')">
+        <div class="m-top"><div class="m-name">Crispy Chicken Wrap</div></div>
+        <div class="m-desc">Golden fried chicken in pita with toppings & sauce</div>
+        <div class="m-foot"><div class="m-price">$11.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Falafel Pita',10.99,'wrap-veg')">
+        <div class="m-top"><div class="m-name">Falafel Pita</div><span class="m-tag tag-g">VEG</span></div>
+        <div class="m-desc">Falafel stuffed in pita with tahini, greens & cucumber</div>
+        <div class="m-foot"><div class="m-price">$10.99</div><button class="m-add">+ Add</button></div>
+      </div>
+    </div>
+
+    <!-- Burgers -->
+    <div style="font-family:'Oswald',sans-serif; font-size:18px; letter-spacing:1px; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #2a2a2a;">BURGERS & SANDWICHES</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:2rem;">
+      <div class="m-card" onclick="openModal('Philly Cheese Steak',13.99,'burger')">
+        <div class="m-top"><div class="m-name">Philly Cheese Steak</div><span class="m-tag tag-y">FAN FAV</span></div>
+        <div class="m-desc">Halal beef, peppers, onions & melted cheese on a toasted hoagie</div>
+        <div class="m-foot"><div class="m-price">$13.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Grill Chicken Sandwich',12.99,'burger')">
+        <div class="m-top"><div class="m-name">Grill Chicken Sandwich</div></div>
+        <div class="m-desc">Juicy grilled chicken on a fresh bun, fully dressed</div>
+        <div class="m-foot"><div class="m-price">$12.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Halal Cheese Burger',12.99,'burger')">
+        <div class="m-top"><div class="m-name">Halal Cheese Burger</div></div>
+        <div class="m-desc">Halal beef patty, melted cheese, lettuce, tomato & special sauce</div>
+        <div class="m-foot"><div class="m-price">$12.99</div><button class="m-add">+ Add</button></div>
+      </div>
+    </div>
+
+    <!-- Wings -->
+    <div style="font-family:'Oswald',sans-serif; font-size:18px; letter-spacing:1px; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #2a2a2a;">WINGS</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:2rem;">
+      <div class="m-card" onclick="openModal('10 Pcs Wings',21.99,'wings')">
+        <div class="m-top"><div class="m-name">10 Pcs Wings</div><span class="m-tag tag-y">88% LIKED</span></div>
+        <div class="m-desc">Crispy halal wings — choose your sauce below</div>
+        <div class="m-foot"><div class="m-price">$21.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Honey Lemon Wings',21.99,'wings')">
+        <div class="m-top"><div class="m-name">Honey Lemon Wings</div><span class="m-tag tag-r">REVIEWER FAV</span></div>
+        <div class="m-desc">Sweet honey glaze + fresh lemon — night crowd's favorite</div>
+        <div class="m-foot"><div class="m-price">$21.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('6 Pc Jumbo Shrimp',16.99,'sides')">
+        <div class="m-top"><div class="m-name">6 Pc Jumbo Shrimp</div></div>
+        <div class="m-desc">Crispy golden jumbo shrimp with seasoned fries</div>
+        <div class="m-foot"><div class="m-price">$16.99</div><button class="m-add">+ Add</button></div>
+      </div>
+    </div>
+
+    <!-- Sides -->
+    <div style="font-family:'Oswald',sans-serif; font-size:18px; letter-spacing:1px; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #2a2a2a;">SIDES & DRINKS</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:2rem;">
+      <div class="m-card" onclick="openModal('Seasoned Fries',4.99,'sides')">
+        <div class="m-top"><div class="m-name">Seasoned Fries</div><span class="m-tag tag-y">POPULAR</span></div>
+        <div class="m-desc">Crispy fries tossed in house seasoning</div>
+        <div class="m-foot"><div class="m-price">$4.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Chicken Tenders',9.99,'sides')">
+        <div class="m-top"><div class="m-name">Chicken Tenders</div></div>
+        <div class="m-desc">Crispy halal chicken tenders with dipping sauce</div>
+        <div class="m-foot"><div class="m-price">$9.99</div><button class="m-add">+ Add</button></div>
+      </div>
+      <div class="m-card" onclick="openModal('Drink',2.00,'drink')">
+        <div class="m-top"><div class="m-name">Drink</div></div>
+        <div class="m-desc">Soda, water, or juice</div>
+        <div class="m-foot"><div class="m-price">$2.00</div><button class="m-add">+ Add</button></div>
+      </div>
+    </div>
+
+    <!-- Floating bag summary bar -->
+    <div id="bagBar" style="display:none; position:sticky; bottom:20px; background:var(--red); border-radius:12px; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; box-shadow:0 8px 32px rgba(192,57,43,0.4);" onclick="openDrawer()">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🛍</span>
+        <span style="font-weight:800; font-size:15px;"><span id="bagBarCount">0</span> items in bag</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:'Oswald',sans-serif; font-size:18px;" id="bagBarTotal">$0.00</span>
+        <span style="font-size:13px; font-weight:700; opacity:0.8;">View →</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FULL MENU (browse only) -->
+
+  <div class="menu-grid" id="t-burgers">
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Philly Cheese Steak</div><span class="m-tag tag-y">FAN FAV</span></div>
+      <div class="m-desc">Halal beef, sautéed peppers & onions, melted cheese on a toasted hoagie roll</div>
+      <div class="m-foot"><div class="m-price">$13.99</div><button class="m-add">Add</button></div>
+    </div>
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Grill Chicken Sandwich</div></div>
+      <div class="m-desc">Juicy grilled chicken on a fresh bun, fully dressed</div>
+      <div class="m-foot"><div class="m-price">$12.99</div><button class="m-add">Add</button></div>
+    </div>
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Halal Cheese Burger</div></div>
+      <div class="m-desc">Halal beef patty, melted cheese, lettuce, tomato, onion, special sauce</div>
+      <div class="m-foot"><div class="m-price">$12.99</div><button class="m-add">Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="t-wings">
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">10 Pcs. Wings</div><span class="m-tag tag-y">88% LIKED</span></div>
+      <div class="m-rating">★★★★ 88% liked · 17 reviews</div>
+      <div class="m-desc">Crispy halal wings — choose BBQ, Hot, Honey Lemon, or Plain</div>
+      <div class="m-foot"><div class="m-price">$21.99</div><button class="m-add">Add</button></div>
+    </div>
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Honey Lemon Wings</div><span class="m-tag tag-r">REVIEWER FAV</span></div>
+      <div class="m-desc">Sweet honey glaze + fresh lemon — night crowd's favorite according to reviews</div>
+      <div class="m-foot"><div class="m-price">$21.99</div><button class="m-add">Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="t-sides">
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Seasoned Fries</div><span class="m-tag tag-y">POPULAR</span></div>
+      <div class="m-desc">Crispy fries tossed in house seasoning — always on point per reviews</div>
+      <div class="m-foot"><div class="m-price">$4.99</div><button class="m-add">Add</button></div>
+    </div>
+    <div class="m-card">
+      <div class="m-top"><div class="m-name">Drinks</div></div>
+      <div class="m-desc">Soda, water, juice</div>
+      <div class="m-foot"><div class="m-price">$2.00</div><button class="m-add">Add</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAUCES -->
+<section id="sauces">
+  <div class="section-head">
+    <div class="section-eyebrow">The Secret Weapon</div>
+    <div class="section-title">THE SAUCES</div>
+    <div class="section-sub">Always ask for extra. Seriously.</div>
+  </div>
+  <div class="sauces-row">
+    <div class="s-card"><div class="s-dot" style="background:linear-gradient(135deg,#ede8e0,#c8c2b8);"></div><div class="s-name">White Sauce</div><div class="s-level">MILD · CREAMY</div></div>
+    <div class="s-card"><div class="s-dot" style="background:linear-gradient(135deg,#e05530,#b02010);"></div><div class="s-name">Hot Sauce</div><div class="s-level">HOT · FIERY</div></div>
+    <div class="s-card"><div class="s-dot" style="background:linear-gradient(135deg,#6e3010,#4a1e08);"></div><div class="s-name">BBQ Sauce</div><div class="s-level">MILD · SMOKY</div></div>
+    <div class="s-card"><div class="s-dot" style="background:linear-gradient(135deg,#f0c030,#d09010);"></div><div class="s-name">Honey Lemon</div><div class="s-level">MILD · SWEET</div></div>
+    <div class="s-card"><div class="s-dot" style="background:linear-gradient(135deg,#c8a860,#a08040);"></div><div class="s-name">Tahini</div><div class="s-level">NONE · NUTTY</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-head">
+    <div class="section-eyebrow">Real Reviews</div>
+    <div class="section-title">WHAT PEOPLE SAY</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Has to be the best Chicken over rice I've had so far. Better than Adel's or Halal Guys."</div>
+      <div class="rev-author">— Leonardo L. via Uber Eats</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Ordered at 2 at night, expecting mediocre... blows my expectations! Very delicious honey lemon wings and lamb platter!"</div>
+      <div class="rev-author">— Tint C. via Uber Eats</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Huge portions, super fast service, and they gave me all my special instructions. 10/10. Absolutely delicious!"</div>
+      <div class="rev-author">— Uber Eats Customer</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"The gyros are amazing!! Fantastic chicken gyro, plenty of white sauce, hot sauce on point. Fries are bangin."</div>
+      <div class="rev-author">— Uber Eats Customer</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"One of the best Gyros ever tried. Hot food, seasoned to perfection. Huge portion. Wow."</div>
+      <div class="rev-author">— Uber Eats Customer</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Food is very flavorful and they give a big portion! Packed everything well. My new halal spot."</div>
+      <div class="rev-author">— Uber Eats Customer</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">HALAL <span>GRILL</span> EATS</div>
+  <div class="foot-links">
+    <span class="foot-link" onclick="openDeliveryApp('doordash')">🛵 Order on DoorDash</span>
+    <span class="foot-link" onclick="openDeliveryApp('ubereats')">🟠 Order on Uber Eats</span>
+    <span class="foot-link" onclick="window.open('https://maps.google.com/?q=1441+Jericho+Turnpike+New+Hyde+Park+NY','_blank')">📍 Get Directions</span>
+    <span class="foot-link" onclick="window.location.href='tel:7182471040'">📞 Call Us</span>
+  </div>
+  <div class="foot-info">
+    1441 Jericho Turnpike, New Hyde Park, NY 11040<br>
+    (718) 247-1040 · Open Daily 9:00 AM – 12:00 AM
+  </div>
+  <div class="foot-tiny">100% HALAL CERTIFIED · DINE-IN · TAKEOUT · DELIVERY</div>
+</footer>
+
+<script>
+// ── BAG SYSTEM ─────────────────────────────────────────
+const bag = [];
+let cur = { name:'', basePrice:0, type:'', protein:'', toppings:[], sauces:[], extraSauces:0, notes:'', qty:1 };
+
+const PROTEINS = {
+  platter:     [{v:'Grilled Chicken',badge:'#1 MOST LIKED'},{v:'Lamb (Kofta)',badge:'94% LIKED'},{v:'Chicken & Lamb Mix',badge:'CROWD FAV'},{v:'Jerk Chicken 🌶️',badge:'SPICY'},{v:'Falafel 🌱',badge:'VEG'},{v:'Crispy Chicken',badge:''}],
+  'platter-veg':[{v:'Falafel 🌱',badge:'VEG'}],
+  gyro:        [{v:'Grilled Chicken',badge:''},{v:'Lamb (Kofta)',badge:''},{v:'Chicken & Lamb Mix',badge:''},{v:'Crispy Chicken',badge:''}],
+  wrap:        [{v:'Crispy Chicken',badge:''},{v:'Grilled Chicken',badge:''}],
+  'wrap-veg':  [{v:'Falafel 🌱',badge:'VEG'}],
+  burger:      [{v:'Halal Beef Patty',badge:''},{v:'Grilled Chicken',badge:''}],
+  wings:       [{v:'Classic Wings',badge:''},{v:'Honey Lemon Wings',badge:'REVIEWER FAV'}],
+  sides:       [],
+  drink:       []
+};
+
+function openModal(name, price, type) {
+  cur = { name, basePrice:price, type, protein:'', toppings:[], sauces:[], extraSauces:0, notes:'', qty:1 };
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('modalBasePrice').textContent = '$' + price.toFixed(2);
+  document.querySelectorAll('#modalToppings .opt-row, #modalSauces .opt-row').forEach(r => r.classList.remove('on'));
+  document.getElementById('extraSauceQty').textContent = '0';
+  document.getElementById('modalQty').textContent = '1';
+  document.getElementById('modalNotes').value = '';
+  updateSaucePrices();
+
+  const proList = PROTEINS[type] || [];
+  const sec = document.getElementById('modalProteinSection');
+  const container = document.getElementById('modalProteins');
+  container.innerHTML = '';
+  if (proList.length === 0) { sec.style.display = 'none'; cur.protein = 'N/A'; }
+  else {
+    sec.style.display = 'block';
+    proList.forEach(p => {
+      const d = document.createElement('div');
+      d.className = 'opt-row radio-row';
+      d.innerHTML = `<div class="opt-row-left"><div class="opt-check">✓</div><div><div class="opt-name">${p.v}</div>${p.badge ? `<div class="opt-sub">${p.badge}</div>` : ''}</div></div><div class="opt-price">Included</div>`;
+      d.onclick = () => { container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('on')); d.classList.add('on'); cur.protein = p.v; updateAddPrice(); };
+      container.appendChild(d);
+    });
+  }
+  updateAddPrice();
+  document.getElementById('itemModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() { document.getElementById('itemModal').classList.remove('open'); document.body.style.overflow = ''; }
+function closeModalOutside(e) { if (e.target === document.getElementById('itemModal')) closeModal(); }
+
+function toggleOpt(row, name, price) {
+  row.classList.toggle('on');
+  if (row.classList.contains('on')) { if (!cur.toppings.find(t => t.name===name)) cur.toppings.push({name,price}); }
+  else { cur.toppings = cur.toppings.filter(t => t.name!==name); }
+  updateAddPrice();
+}
+
+function toggleSauce(row, name) {
+  row.classList.toggle('on');
+  if (row.classList.contains('on')) { if (!cur.sauces.includes(name)) cur.sauces.push(name); }
+  else { cur.sauces = cur.sauces.filter(s => s!==name); }
+  updateSaucePrices();
+  updateAddPrice();
+}
+
+function updateSaucePrices() {
+  const map = {'White Sauce':'white','Hot Sauce':'hot','BBQ Sauce':'bbq','Honey Lemon':'honey','Tahini':'tahini'};
+  let picked = 0;
+  Object.entries(map).forEach(([name, id]) => {
+    const el = document.getElementById('sp-'+id); if (!el) return;
+    if (cur.sauces.includes(name)) { picked++; el.textContent = picked===1 ? 'Free' : '+$0.50'; }
+    else { el.textContent = cur.sauces.length===0 ? 'Free' : '+$0.50'; }
+  });
+}
+
+function changeExtraSauce(d) {
+  cur.extraSauces = Math.max(0, cur.extraSauces + d);
+  document.getElementById('extraSauceQty').textContent = cur.extraSauces;
+  updateAddPrice();
+}
+
+function changeQty(d) {
+  cur.qty = Math.max(1, cur.qty + d);
+  document.getElementById('modalQty').textContent = cur.qty;
+  updateAddPrice();
+}
+
+function calcItemPrice(item) {
+  let p = item.basePrice;
+  (item.toppings||[]).forEach(t => p += t.price);
+  p += Math.max(0, (item.sauces||[]).length - 1) * 0.50;
+  p += (item.extraSauces||0) * 0.75;
+  return p;
+}
+
+function updateAddPrice() {
+  cur.notes = document.getElementById('modalNotes')?.value || '';
+  const total = calcItemPrice(cur) * cur.qty;
+  document.getElementById('modalAddPrice').textContent = '$' + total.toFixed(2);
+}
+
+function addToBag() {
+  const proList = PROTEINS[cur.type] || [];
+  if (proList.length > 0 && !cur.protein) { alert('Please choose a protein!'); return; }
+  cur.notes = document.getElementById('modalNotes').value;
+  const lineTotal = calcItemPrice(cur) * cur.qty;
+  bag.push({...cur, lineTotal});
+  closeModal();
+  renderBag();
+  showToast(cur.name + ' added to bag!');
+}
+
+function renderBag() {
+  const total = bag.reduce((s,i) => s+i.lineTotal, 0);
+  const count = bag.reduce((s,i) => s+i.qty, 0);
+  const bc = document.getElementById('bagCount');
+  if (bc) { bc.textContent = count; bc.classList.toggle('show', count>0); }
+  const bar = document.getElementById('bagBar');
+  if (bar) { bar.style.display = count>0 ? 'flex' : 'none'; }
+  const bbc = document.getElementById('bagBarCount'); if (bbc) bbc.textContent = count;
+  const bbt = document.getElementById('bagBarTotal'); if (bbt) bbt.textContent = '$'+total.toFixed(2);
+  const dic = document.getElementById('drawerItemCount'); if (dic) dic.textContent = count;
+  const dt = document.getElementById('drawerTotal'); if (dt) dt.textContent = '$'+total.toFixed(2);
+  const cb = document.getElementById('checkoutBtn'); if (cb) cb.disabled = count===0;
+  const container = document.getElementById('drawerItems');
+  if (!container) return;
+  if (bag.length===0) { container.innerHTML = '<div class="drawer-empty"><div class="drawer-empty-icon">🛍</div><div style="font-weight:700;margin-bottom:6px;">Your bag is empty</div><div style="font-size:13px;color:#666;">Add items from the menu below</div></div>'; return; }
+  container.innerHTML = bag.map((item,i) => {
+    const details = [
+      item.protein&&item.protein!=='N/A' ? 'Protein: '+item.protein : '',
+      item.toppings.length ? 'Toppings: '+item.toppings.map(t=>t.name).join(', ') : '',
+      item.sauces.length ? 'Sauce: '+item.sauces.join(', ') : '',
+      item.extraSauces>0 ? 'Extra sauce cups: '+item.extraSauces : '',
+      item.notes ? 'Note: '+item.notes : ''
+    ].filter(Boolean).join(' · ');
+    return `<div class="bag-item">
+      <div class="bag-item-top"><div class="bag-item-name">${item.name}</div><button class="bag-item-remove" onclick="removeItem(${i})">✕</button></div>
+      ${details ? `<div class="bag-item-details">${details}</div>` : ''}
+      <div class="bag-item-footer">
+        <div class="bag-item-qty">
+          <button class="bag-qty-btn" onclick="changeItemQty(${i},-1)">−</button>
+          <span style="font-weight:700;min-width:20px;text-align:center;">${item.qty}</span>
+          <button class="bag-qty-btn" onclick="changeItemQty(${i},1)">+</button>
+        </div>
+        <div class="bag-item-price">$${item.lineTotal.toFixed(2)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function removeItem(i) { bag.splice(i,1); renderBag(); }
+function changeItemQty(i,d) { bag[i].qty=Math.max(1,bag[i].qty+d); bag[i].lineTotal=calcItemPrice(bag[i])*bag[i].qty; renderBag(); }
+function openDrawer() { document.getElementById('bagDrawer').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDrawer() { document.getElementById('bagDrawer').classList.remove('open'); document.body.style.overflow=''; }
+function goCheckout() {
+  closeDrawer();
+  // Reset checkout to delivery step
+  document.getElementById('co-step-delivery').style.display = 'block';
+  document.getElementById('co-step-payment').style.display = 'none';
+  document.getElementById('co-step-confirm').style.display = 'none';
+  // Set subtotal
+  const sub = bag.reduce((s,i) => s+i.lineTotal, 0);
+  document.getElementById('coSubtotalLabel').textContent = 'Subtotal: $' + sub.toFixed(2);
+  coState.deliveryFee = 0;
+  coState.deliveryType = 'pickup';
+  updateCoTotal();
+  // Default to pickup selected
+  selectDelivery('pickup', 0);
+  coSelectPay('card');
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeCheckoutOutside(e) { if (e.target === document.getElementById('checkoutModal')) closeCheckout(); }
+
+const coState = { deliveryType:'pickup', deliveryFee:0, payMethod:'card' };
+
+function updateCoTotal() {
+  const sub = bag.reduce((s,i) => s+i.lineTotal, 0);
+  const total = sub + coState.deliveryFee;
+  document.getElementById('coTotalBtn').textContent = '$' + total.toFixed(2);
+  document.getElementById('coPayTotal').textContent = '$' + total.toFixed(2);
+  document.getElementById('coPlaceTotal').textContent = total.toFixed(2);
+  document.querySelectorAll('.co-live-total').forEach(el => el.textContent = total.toFixed(2));
+}
+
+function selectDelivery(type, fee) {
+  coState.deliveryType = type;
+  coState.deliveryFee = fee;
+  ['pickup','delivery','dinein'].forEach(t => {
+    const el = document.getElementById('co-'+t);
+    if (!el) return;
+    el.style.border = t===type ? '1.5px solid var(--red)' : '1.5px solid #333';
+    el.style.background = t===type ? '#1e1e1e' : '#1a1a1a';
+  });
+  document.getElementById('coAddrBlock').style.display = type==='delivery' ? 'block' : 'none';
+  updateCoTotal();
+}
+
+function goToPayment() {
+  const name = document.getElementById('coName').value.trim();
+  const phone = document.getElementById('coPhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  document.getElementById('co-step-delivery').style.display = 'none';
+  document.getElementById('co-step-payment').style.display = 'block';
+  updateCoTotal();
+}
+
+function backToDelivery() {
+  document.getElementById('co-step-payment').style.display = 'none';
+  document.getElementById('co-step-delivery').style.display = 'block';
+}
+
+function coSelectPay(method) {
+  coState.payMethod = method;
+  ['card','paypal','venmo','apple','google','cash'].forEach(m => {
+    const btn = document.getElementById('cop-'+m);
+    const form = document.getElementById('copf-'+m);
+    if (btn) { btn.style.border = m===method ? '1.5px solid var(--red)' : '1.5px solid #333'; btn.style.background = m===method ? '#1e1e1e' : '#1a1a1a'; }
+    if (form) form.style.display = m===method ? 'block' : 'none';
+  });
+  updateCoTotal();
+}
+
+function placeOrder() {
+  const total = (bag.reduce((s,i) => s+i.lineTotal, 0) + coState.deliveryFee).toFixed(2);
+  const orderNum = 'HGE-' + Math.floor(1000 + Math.random()*9000);
+  const name = document.getElementById('coName').value || 'Customer';
+  const typeLabel = {pickup:'🏃 Pickup',delivery:'🛵 Delivery',dinein:'🪑 Dine-In'}[coState.deliveryType] || coState.deliveryType;
+  const payLabel = {card:'💳 Card',paypal:'🅿️ PayPal',venmo:'💙 Venmo',apple:'🍎 Apple Pay',google:'🔵 Google Pay',cash:'💵 Cash'}[coState.payMethod] || coState.payMethod;
+
+  const itemLines = bag.map(i => `<div class="t-row"><span class="t-key">${i.name} ×${i.qty}</span><span class="t-val">$${i.lineTotal.toFixed(2)}</span></div>`).join('');
+
+  document.getElementById('coTicket').innerHTML = `
+    <div class="t-row"><span class="t-key">Order #</span><span class="t-val" style="color:var(--gold)">${orderNum}</span></div>
+    <div class="t-row"><span class="t-key">Name</span><span class="t-val">${name}</span></div>
+    <div class="t-row"><span class="t-key">Type</span><span class="t-val">${typeLabel}</span></div>
+    ${itemLines}
+    ${coState.deliveryFee > 0 ? `<div class="t-row"><span class="t-key">Delivery fee</span><span class="t-val">$${coState.deliveryFee.toFixed(2)}</span></div>` : ''}
+    <div class="t-row"><span class="t-key">Payment</span><span class="t-val">${payLabel}</span></div>
+    <div class="t-row" style="margin-top:8px; padding-top:10px; border-top:1px solid #333; font-size:16px; font-weight:800;"><span>TOTAL</span><span style="color:var(--gold); font-family:'Oswald',sans-serif;">$${total}</span></div>
+  `;
+  document.getElementById('co-step-payment').style.display = 'none';
+  document.getElementById('co-step-confirm').style.display = 'block';
+}
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function tab(name,btn) { document.querySelectorAll('.menu-grid').forEach(g=>g.classList.remove('on')); document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on')); document.getElementById('t-'+name).classList.add('on'); btn.classList.add('on'); }
+function fmtCard(el) { let v=el.value.replace(/\D/g,'').substring(0,16); el.value=v.replace(/(.{4})/g,'$1 ').trim(); }
+function fmtExpiry(el) { let v=el.value.replace(/\D/g,'').substring(0,4); if(v.length>=2) v=v.slice(0,2)+' / '+v.slice(2); el.value=v; }
+
+// dummy stubs so any stale HTML references don't throw
+function pick(){}
+function toggle(){}
+function go(){}
+function updateProg(){}
+function buildReview(){}
+function updatePayTotal(){}
+function switchPayMethod(){}
+function restart(){}
+function confirm(){}
+
+function openApp(type) {
+  const total = (bag.reduce((s,i) => s+i.lineTotal, 0) + (coState.deliveryFee||0)).toFixed(2);
+  const note = encodeURIComponent('Halal Grill Eats order $'+total);
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isAndroid = /Android/.test(navigator.userAgent);
+  const urls = {
+    paypal:  { app:'paypal://paypalme/PLACEHOLDER?amount='+total, ios:'https://apps.apple.com/us/app/paypal-send-shop-manage/id283646709', android:'https://play.google.com/store/apps/details?id=com.paypal.android.p2pmobile', web:'https://www.paypal.com/paypalme/PLACEHOLDER/'+total },
+    venmo:   { app:'venmo://paycharge?txn=pay&recipients=PLACEHOLDER&amount='+total+'&note='+note, ios:'https://apps.apple.com/us/app/venmo/id351727428', android:'https://play.google.com/store/apps/details?id=com.venmo', web:'https://venmo.com/PLACEHOLDER' },
+    apple:   { app:'https://apple.com/apple-pay/', ios:'https://support.apple.com/apple-pay', android:'https://apple.com/apple-pay/', web:'https://apple.com/apple-pay/' },
+    google:  { app:'https://pay.google.com/', ios:'https://apps.apple.com/us/app/google-pay-save-pay-manage/id1119005612', android:'https://play.google.com/store/apps/details?id=com.google.android.apps.walletnfcrel', web:'https://pay.google.com/' }
+  };
+  const u = urls[type]; if (!u) return;
+  if (isIOS) { const t=setTimeout(()=>window.open(u.ios,'_blank'),1500); window.location.href=u.app; window.addEventListener('blur',()=>clearTimeout(t),{once:true}); }
+  else if (isAndroid) { const t=setTimeout(()=>window.open(u.android,'_blank'),1500); window.location.href=u.app; window.addEventListener('blur',()=>clearTimeout(t),{once:true}); }
+  else { window.open(u.web,'_blank'); }
+}
+
+function openDeliveryApp(app) {
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isAndroid = /Android/.test(navigator.userAgent);
+  const urls = {
+    doordash: { app:'doordash://', ios:'https://apps.apple.com/us/app/doordash-food-delivery/id719972451', android:'https://play.google.com/store/apps/details?id=com.dd.doordash', web:'https://www.doordash.com/store/halal-eats-new-hyde-park-39867793/' },
+    ubereats: { app:'ubereats://', ios:'https://apps.apple.com/us/app/uber-eats-food-delivery/id1058959277', android:'https://play.google.com/store/apps/details?id=com.ubercab.eats', web:'https://www.ubereats.com/store/halal-grill-eats/aPWhwHfrUGi6TZMJbQzzjw' }
+  };
+  const u = urls[app]; if (!u) return;
+  if (isIOS) { const t=setTimeout(()=>window.open(u.ios,'_blank'),1500); window.location.href=u.app; window.addEventListener('blur',()=>clearTimeout(t),{once:true}); }
+  else if (isAndroid) { const t=setTimeout(()=>window.open(u.android,'_blank'),1500); window.location.href=u.app; window.addEventListener('blur',()=>clearTimeout(t),{once:true}); }
+  else { window.open(u.web,'_blank'); }
+}
+
+const TOTAL_STEPS = 7;
+
+
+</script>
+</body>
+</html>
